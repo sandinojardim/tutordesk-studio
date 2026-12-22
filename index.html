@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Tutor Business Manager 2027 — Excel &amp; Google Sheets | TutorDesk Studio</title>
+<meta name="description" content="Manage up to 50 tutoring students, prepaid lesson packages, unpaid balances, 1-click PDF parent statements, and 2027 tax set-aside in Excel or Google Sheets. $19 one-time.">
+<style>
+  :root {
+    --navy: #1E293B;
+    --teal: #0F766E;
+    --teal-hover: #0D9488;
+    --teal-soft: #F0FDFA;
+    --slate-bg: #F8FAFC;
+    --border: #CBD5E1;
+    --text: #0F172A;
+    --muted: #475569;
+    --amber-bg: #FEF3C7;
+    --amber-fg: #92400E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Liberation Sans", Arial, sans-serif;
+    color: var(--text);
+    background: #FFFFFF;
+    line-height: 1.6;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  nav {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 14px 0;
+    border-bottom: 3px solid var(--teal);
+  }
+  nav .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  nav .brand { font-weight: 700; font-size: 1.1rem; color: #FFFFFF; letter-spacing: 0.3px; }
+  nav .brand span { color: #5EEAD4; }
+  nav .nav-links { display: flex; gap: 20px; font-size: 0.92rem; }
+  nav .nav-links a { color: #E2E8F0; }
+  nav .nav-links a:hover { color: #FFFFFF; text-decoration: none; }
+  .hero {
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    padding: 56px 0 44px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+  .eyebrow {
+    display: inline-block;
+    background: var(--teal-soft);
+    color: var(--teal);
+    border: 1px solid #99F6E4;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  h1 { font-size: 2.35rem; line-height: 1.18; margin: 0 0 14px; color: var(--navy); }
+  .lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 24px; }
+  .price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .price { font-size: 2rem; font-weight: 800; color: var(--navy); }
+  .price-note { color: var(--muted); font-size: 0.95rem; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 13px 24px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    cursor: not-allowed;
+    opacity: 0.88;
+  }
+  .btn-secondary {
+    display: inline-block;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    font-size: 0.96rem;
+  }
+  .btn-secondary:hover { background: var(--slate-bg); text-decoration: none; }
+  .trust-list { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: 0.88rem; color: var(--muted); }
+  .hero-img {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10);
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #FFFFFF;
+  }
+  section { padding: 52px 0; }
+  section.alt { background: var(--slate-bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  h2 { font-size: 1.75rem; color: var(--navy); margin: 0 0 10px; }
+  .section-sub { color: var(--muted); margin: 0 0 28px; max-width: 700px; }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 820px) { .cards-3 { grid-template-columns: 1fr; } }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--navy); }
+  .card p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 820px) { .gallery-grid { grid-template-columns: 1fr; } }
+  figure { margin: 0; background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  figure img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+  figcaption { padding: 12px 16px; font-size: 0.9rem; color: var(--muted); }
+  figcaption strong { color: var(--navy); }
+  .freebie-box {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .freebie-box h2 { color: #FFFFFF; margin-bottom: 8px; }
+  .freebie-box p { color: #CBD5E1; margin: 0; max-width: 620px; }
+  .btn-light {
+    display: inline-block;
+    background: #5EEAD4;
+    color: var(--navy);
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .btn-light:hover { background: #99F6E4; text-decoration: none; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+  .faq-item h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--navy); }
+  .faq-item p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+  footer {
+    background: var(--navy);
+    color: #CBD5E1;
+    padding: 32px 0;
+    font-size: 0.88rem;
+  }
+  footer .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+  footer a { color: #99F6E4; }
+  .placeholder-banner {
+    background: var(--amber-bg);
+    color: var(--amber-fg);
+    border: 1px solid #F59E0B;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 18px 0;
+    font-size: 0.92rem;
+  }
+  .legal-doc { max-width: 780px; margin: 36px auto 56px; padding: 0 20px; }
+  .legal-doc h1 { font-size: 1.9rem; margin-bottom: 6px; }
+  .legal-doc h2 { font-size: 1.2rem; margin-top: 26px; }
+  .ph { background: #FEF3C7; color: #92400E; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">TutorDesk <span>Studio</span></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#previews">Screenshots</a>
+      <a href="#free-calculator">Free Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="refund.html">Refund Policy</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">2027 Edition · Excel &amp; Google Sheets</span>
+      <h1>Private Tutor Business Manager 2027</h1>
+      <p class="lead">Track students, prepaid lesson packages, unpaid balances, printable 1-page parent statements, and monthly tax set-aside in one clean spreadsheet—with zero monthly software fees.</p>
+      <div class="price-row">
+        <span class="price">$19</span>
+        <span class="price-note">One-time purchase · Instant ZIP download (.xlsx + PDF Guide)</span>
+      </div>
+      <div class="cta-row">
+        <button class="btn-primary" disabled title="Paddle checkout link will be activated after store approval">Buy Now — $19 (Paddle Checkout Pending)</button>
+        <a href="#free-calculator" class="btn-secondary">Try Free Rate Calculator</a>
+      </div>
+      <div class="trust-list">
+        <span>&#10003; Works in Excel &amp; Google Sheets</span>
+        <span>&#10003; No macros or scripts</span>
+        <span>&#10003; 14-day refund policy</span>
+      </div>
+    </div>
+    <div>
+      <img class="hero-img" src="assets/preview-1-dashboard.png" alt="Private Tutor Business Manager 2027 Executive Dashboard screenshot showing sample 2027 data">
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <h2>8 Connected Tabs Built for Independent Tutors</h2>
+    <p class="section-sub">Stop stitching together notebooks, messy invoices, and mental math. Enter a lesson once and watch balances, prepaid credits, monthly P&amp;L, and parent statements update automatically.</p>
+    <div class="cards-3">
+      <div class="card">
+        <h3>1. Executive 2027 Dashboard</h3>
+        <p>See YTD revenue, expenses, net profit, estimated tax set-aside, effective hourly rate, annual goal progress, a monthly chart, and automatic unpaid &amp; low-credit flags at a glance.</p>
+      </div>
+      <div class="card">
+        <h3>2. Student Roster (Up to 50)</h3>
+        <p>Store student/parent contacts, subjects, default hourly rates, and package types. Automatically calculates lessons done, total billed, total paid, unpaid balance, and remaining prepaid credits.</p>
+      </div>
+      <div class="card">
+        <h3>3. Smart 2027 Lesson Log</h3>
+        <p>Pick a student from the dropdown and subject + rate fill automatically (with optional rate override). Handles Completed, Late Cancel (Billed), No-Show (Billed), and Excused (Not Billed).</p>
+      </div>
+      <div class="card">
+        <h3>4. Prepaid Packages &amp; Payments</h3>
+        <p>Log prepaid lesson bundles, single payments, and invoice settlements by method (Bank Transfer, Wise, Stripe, Zelle, Cash, PayPal). Cash-basis accounting prevents double-counting.</p>
+      </div>
+      <div class="card">
+        <h3>5. 1-Click Parent Statements</h3>
+        <p>Choose a student and month (1–12) to auto-generate a clean, printable 1-page statement with itemized sessions, credits applied, balance due, and your payment &amp; cancellation policy.</p>
+      </div>
+      <div class="card">
+        <h3>6. Expenses, Tax &amp; Rate Calculator</h3>
+        <p>Log tax-deductible business expenses across 7 categories, track monthly tax set-aside, and use the built-in Rate Calculator to price your hourly rate and 4- or 10-lesson bundles profitably.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="previews" class="alt">
+  <div class="container">
+    <h2>Real Workbook Screenshots (Sample 2027 Data)</h2>
+    <p class="section-sub">Every screenshot below is rendered directly from the actual workbook you receive—no mockups, no fake numbers. Sample data is pre-loaded so you can test every feature before clearing it in 60 seconds.</p>
+    <div class="gallery-grid">
+      <figure>
+        <img src="assets/preview-1-dashboard.png" alt="2027 Business Dashboard">
+        <figcaption><strong>Dashboard:</strong> Automatic KPIs, annual goal tracker, Revenue vs. Expenses chart, and color-coded Collect Payment / Renew Bundle alerts.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/preview-4-parent-statement.png" alt="Printable 1-Page Parent Statement">
+        <figcaption><strong>Parent Statement:</strong> Pick Student + Month to pull itemized sessions automatically—ready to export as a 1-page PDF.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/preview-2-students.png" alt="Student Roster and Balances">
+        <figcaption><strong>Students Roster:</strong> Automatic unpaid balance alerts (red) and low prepaid credit warnings (amber) across up to 50 students.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/preview-6-rate-calculator.png" alt="Tutor Rate and Package Pricing Calculator">
+        <figcaption><strong>Rate Calculator:</strong> Accounts for unpaid prep/admin time, tax rate, and fixed expenses to calculate your sustainable hourly &amp; bundle rates.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="free-calculator">
+  <div class="container">
+    <div class="freebie-box">
+      <div>
+        <h2>Free Download: 2027 Tutor Rate &amp; Income Calculator</h2>
+        <p>Want to test our spreadsheet style before buying? Download our standalone 2-tab Rate &amp; Package Pricing Calculator for free—no email required. Works in Excel and Google Sheets.</p>
+      </div>
+      <a class="btn-light" href="assets/Free_Tutor_Rate_and_Income_Calculator_2027.xlsx" download>Download Free .xlsx</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="container" style="max-width: 820px;">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Does it work in both Microsoft Excel and Google Sheets?</h3>
+      <p>Yes. Every formula uses universal functions (SUMIFS, COUNTIFS, INDEX/MATCH, IFERROR) with zero VBA macros or Google Apps Scripts. Open directly in Excel or import into Google Sheets via File &rarr; Import &rarr; Upload.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I use currencies other than USD ($)?</h3>
+      <p>Yes. The Start Here tab includes a currency selector ($, €, £, R$, CA$, A$) for statement headers, and you can switch cell number formats to your local currency in two clicks in Excel or Google Sheets.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What do I receive after purchasing?</h3>
+      <p>You get an instant ZIP download containing <code>Private_Tutor_Business_Manager_2027.xlsx</code> and the 3-page <code>Quick_Start_Guide_Private_Tutor_Manager_2027.pdf</code>. No subscription or recurring charges.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is your refund policy?</h3>
+      <p>We offer a straightforward 14-day refund policy from the date of purchase. See our <a href="refund.html">Refund Policy</a> for details.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <strong>TutorDesk Studio</strong> · Independent Spreadsheet Tools for Tutors<br>
+      Support: <a href="mailto:sandinojardim@mail.com">sandinojardim@mail.com</a> · Checkout &amp; global VAT/sales tax handled by Paddle.
+    </div>
+    <div style="display:flex; gap:18px; flex-wrap:wrap;">
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
