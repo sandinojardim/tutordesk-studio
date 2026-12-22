@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sandinojardim.github.io/tutordesk-studio/sitemap.xml
