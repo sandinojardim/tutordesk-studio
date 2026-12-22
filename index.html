@@ -199,6 +199,10 @@
   .purchase-modal p { margin: 0 0 12px; color: var(--muted); }
   .purchase-modal .txn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: var(--navy); background: var(--slate-bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; display: inline-block; word-break: break-all; }
   .purchase-modal .btn-primary { margin-top: 8px; }
+  .purchase-modal .btn-download { display: block; text-align: center; margin: 14px 0 10px; padding: 15px 20px; font-size: 1.05rem; text-decoration: none; box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25); }
+  .purchase-modal .download-note { font-size: 0.9rem; }
+  .purchase-modal .modal-actions { margin-top: 6px; }
+  .purchase-modal .btn-secondary { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 600; padding: 9px 18px; border-radius: 8px; cursor: pointer; }
   .ph { background: #FEF3C7; color: #92400E; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
 </style>
 </head>
@@ -355,9 +359,10 @@
     <h2 id="purchase-modal-title">Thank you for your purchase!</h2>
     <p>Your payment for <strong>Private Tutor Business Manager 2027 v1.0</strong> was successful.</p>
     <p id="purchase-txn-wrap">Transaction ID: <span id="purchase-txn-id" class="txn"></span></p>
-    <p>Your receipt is on the way from Paddle, and your download link for Private Tutor Business Manager 2027 v1.0 will be delivered right away.</p>
-    <p>Questions? Contact support at <a href="mailto:sandinojardim@mail.com">sandinojardim@mail.com</a> and include your transaction ID.</p>
-    <button type="button" class="btn-primary" id="purchase-modal-close">Close</button>
+    <p>Your receipt is on the way from Paddle. Your download is ready below.</p>
+    <a class="btn-primary btn-download" id="purchase-download" href="https://drive.google.com/uc?export=download&amp;id=1pwLET44I70C7DCP0-ReXmc0VXqiMWOZo" target="_blank" rel="noopener">Download Private Tutor Business Manager 2027 (ZIP)</a>
+    <p class="download-note">Please save the ZIP file to your computer right away. If you ever need the link re-sent, contact <a href="mailto:sandinojardim@mail.com">sandinojardim@mail.com</a> and include your transaction ID.</p>
+    <div class="modal-actions"><button type="button" class="btn-secondary" id="purchase-modal-close">Close</button></div>
   </div>
 </div>
 
