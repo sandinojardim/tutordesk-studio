@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Private Tutor Business Manager 2027 — Excel &amp; Google Sheets | TutorDesk Studio</title>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<title>Private Tutor Business Manager 2027 — Excel & Google Sheets | TutorDesk Studio</title>
 <meta name="description" content="Manage up to 50 tutoring students, prepaid lesson packages, unpaid balances, 1-click PDF parent statements, and 2027 tax set-aside in Excel or Google Sheets. $19 one-time.">
 <style>
   :root {
@@ -166,6 +167,38 @@
   .legal-doc { max-width: 780px; margin: 36px auto 56px; padding: 0 20px; }
   .legal-doc h1 { font-size: 1.9rem; margin-bottom: 6px; }
   .legal-doc h2 { font-size: 1.2rem; margin-top: 26px; }
+  .btn-primary:not(:disabled) { cursor: pointer; opacity: 1; }
+  .btn-primary:not(:disabled):hover { background: var(--teal-hover); }
+  .btn-primary:disabled { cursor: wait; }
+  .checkout-notice {
+    display: none;
+    margin-top: 14px;
+    max-width: 520px;
+    background: var(--amber-bg, #FFFBEB);
+    color: var(--amber-fg, #92400E);
+    border: 1px solid #F59E0B;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
+  .checkout-notice.show { display: block; }
+  .purchase-modal-backdrop {
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(15, 23, 42, 0.55);
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .purchase-modal-backdrop.show { display: flex; }
+  .purchase-modal {
+    background: #FFFFFF; color: var(--navy);
+    border-radius: 12px; max-width: 520px; width: 100%;
+    padding: 28px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  }
+  .purchase-modal h2 { font-size: 1.4rem; margin: 0 0 12px; color: var(--teal); }
+  .purchase-modal p { margin: 0 0 12px; color: var(--muted); }
+  .purchase-modal .txn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: var(--navy); background: var(--slate-bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; display: inline-block; word-break: break-all; }
+  .purchase-modal .btn-primary { margin-top: 8px; }
   .ph { background: #FEF3C7; color: #92400E; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
 </style>
 </head>
@@ -187,7 +220,7 @@
 <header class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">2027 Edition · Excel &amp; Google Sheets</span>
+      <span class="eyebrow">2027 Edition · Excel & Google Sheets</span>
       <h1>Private Tutor Business Manager 2027</h1>
       <p class="lead">Track students, prepaid lesson packages, unpaid balances, printable 1-page parent statements, and monthly tax set-aside in one clean spreadsheet—with zero monthly software fees.</p>
       <div class="price-row">
@@ -195,11 +228,12 @@
         <span class="price-note">One-time purchase · Instant ZIP download (.xlsx + PDF Guide)</span>
       </div>
       <div class="cta-row">
-        <button class="btn-primary" disabled title="Paddle checkout link will be activated after store approval">Buy Now — $19 (Paddle Checkout Pending)</button>
+        <button type="button" class="btn-primary paddle-buy" data-paddle-buy>Buy Now — $19</button>
         <a href="#free-calculator" class="btn-secondary">Try Free Rate Calculator</a>
       </div>
+      <div id="checkout-notice" class="checkout-notice" role="status" aria-live="polite"></div>
       <div class="trust-list">
-        <span>&#10003; Works in Excel &amp; Google Sheets</span>
+        <span>&#10003; Works in Excel & Google Sheets</span>
         <span>&#10003; No macros or scripts</span>
         <span>&#10003; 14-day refund policy</span>
       </div>
@@ -213,11 +247,11 @@
 <section id="features">
   <div class="container">
     <h2>8 Connected Tabs Built for Independent Tutors</h2>
-    <p class="section-sub">Stop stitching together notebooks, messy invoices, and mental math. Enter a lesson once and watch balances, prepaid credits, monthly P&amp;L, and parent statements update automatically.</p>
+    <p class="section-sub">Stop stitching together notebooks, messy invoices, and mental math. Enter a lesson once and watch balances, prepaid credits, monthly P&L, and parent statements update automatically.</p>
     <div class="cards-3">
       <div class="card">
         <h3>1. Executive 2027 Dashboard</h3>
-        <p>See YTD revenue, expenses, net profit, estimated tax set-aside, effective hourly rate, annual goal progress, a monthly chart, and automatic unpaid &amp; low-credit flags at a glance.</p>
+        <p>See YTD revenue, expenses, net profit, estimated tax set-aside, effective hourly rate, annual goal progress, a monthly chart, and automatic unpaid & low-credit flags at a glance.</p>
       </div>
       <div class="card">
         <h3>2. Student Roster (Up to 50)</h3>
@@ -228,15 +262,15 @@
         <p>Pick a student from the dropdown and subject + rate fill automatically (with optional rate override). Handles Completed, Late Cancel (Billed), No-Show (Billed), and Excused (Not Billed).</p>
       </div>
       <div class="card">
-        <h3>4. Prepaid Packages &amp; Payments</h3>
+        <h3>4. Prepaid Packages & Payments</h3>
         <p>Log prepaid lesson bundles, single payments, and invoice settlements by method (Bank Transfer, Wise, Stripe, Zelle, Cash, PayPal). Cash-basis accounting prevents double-counting.</p>
       </div>
       <div class="card">
         <h3>5. 1-Click Parent Statements</h3>
-        <p>Choose a student and month (1–12) to auto-generate a clean, printable 1-page statement with itemized sessions, credits applied, balance due, and your payment &amp; cancellation policy.</p>
+        <p>Choose a student and month (1–12) to auto-generate a clean, printable 1-page statement with itemized sessions, credits applied, balance due, and your payment & cancellation policy.</p>
       </div>
       <div class="card">
-        <h3>6. Expenses, Tax &amp; Rate Calculator</h3>
+        <h3>6. Expenses, Tax & Rate Calculator</h3>
         <p>Log tax-deductible business expenses across 7 categories, track monthly tax set-aside, and use the built-in Rate Calculator to price your hourly rate and 4- or 10-lesson bundles profitably.</p>
       </div>
     </div>
@@ -262,7 +296,7 @@
       </figure>
       <figure>
         <img src="assets/preview-6-rate-calculator.png" alt="Tutor Rate and Package Pricing Calculator">
-        <figcaption><strong>Rate Calculator:</strong> Accounts for unpaid prep/admin time, tax rate, and fixed expenses to calculate your sustainable hourly &amp; bundle rates.</figcaption>
+        <figcaption><strong>Rate Calculator:</strong> Accounts for unpaid prep/admin time, tax rate, and fixed expenses to calculate your sustainable hourly & bundle rates.</figcaption>
       </figure>
     </div>
   </div>
@@ -272,8 +306,8 @@
   <div class="container">
     <div class="freebie-box">
       <div>
-        <h2>Free Download: 2027 Tutor Rate &amp; Income Calculator</h2>
-        <p>Want to test our spreadsheet style before buying? Download our standalone 2-tab Rate &amp; Package Pricing Calculator for free—no email required. Works in Excel and Google Sheets.</p>
+        <h2>Free Download: 2027 Tutor Rate & Income Calculator</h2>
+        <p>Want to test our spreadsheet style before buying? Download our standalone 2-tab Rate & Package Pricing Calculator for free—no email required. Works in Excel and Google Sheets.</p>
       </div>
       <a class="btn-light" href="assets/Free_Tutor_Rate_and_Income_Calculator_2027.xlsx" download>Download Free .xlsx</a>
     </div>
@@ -306,7 +340,7 @@
   <div class="container footer-inner">
     <div>
       <strong>TutorDesk Studio</strong> · Independent Spreadsheet Tools for Tutors<br>
-      Support: <a href="mailto:sandinojardim@mail.com">sandinojardim@mail.com</a> · Checkout &amp; global VAT/sales tax handled by Paddle.
+      Support: <a href="mailto:sandinojardim@mail.com">sandinojardim@mail.com</a> · Checkout & global VAT/sales tax handled by Paddle.
     </div>
     <div style="display:flex; gap:18px; flex-wrap:wrap;">
       <a href="terms.html">Terms of Service</a>
@@ -315,6 +349,116 @@
     </div>
   </div>
 </footer>
+
+<div id="purchase-modal" class="purchase-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="purchase-modal-title" hidden>
+  <div class="purchase-modal">
+    <h2 id="purchase-modal-title">Thank you for your purchase!</h2>
+    <p>Your payment for <strong>Private Tutor Business Manager 2027 v1.0</strong> was successful.</p>
+    <p id="purchase-txn-wrap">Transaction ID: <span id="purchase-txn-id" class="txn"></span></p>
+    <p>Your receipt is on the way from Paddle, and your download link for Private Tutor Business Manager 2027 v1.0 will be delivered right away.</p>
+    <p>Questions? Contact support at <a href="mailto:sandinojardim@mail.com">sandinojardim@mail.com</a> and include your transaction ID.</p>
+    <button type="button" class="btn-primary" id="purchase-modal-close">Close</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var PRICE_ID = "pri_01mafkkn2x237q7ts2faxb6q3d";
+  var SUPPORT = "sandinojardim@mail.com";
+  var NOTICE = "Checkout is being finalized \u2014 email " + SUPPORT + " if you need immediate assistance.";
+  var paddleReady = false;
+  var paddleLoadFailed = false;
+
+  function noticeEl() { return document.getElementById("checkout-notice"); }
+  function showNotice(msg) {
+    var n = noticeEl();
+    if (!n) return;
+    n.textContent = msg || NOTICE;
+    n.classList.add("show");
+  }
+  function hideNotice() { var n = noticeEl(); if (n) n.classList.remove("show"); }
+
+  function showConfirmation(txnId) {
+    var m = document.getElementById("purchase-modal");
+    var idEl = document.getElementById("purchase-txn-id");
+    var wrap = document.getElementById("purchase-txn-wrap");
+    if (!m) return;
+    if (txnId) { idEl.textContent = txnId; wrap.style.display = ""; }
+    else { wrap.style.display = "none"; }
+    m.hidden = false;
+    m.classList.add("show");
+    var c = document.getElementById("purchase-modal-close");
+    if (c) c.focus();
+  }
+  function hideConfirmation() {
+    var m = document.getElementById("purchase-modal");
+    if (!m) return;
+    m.classList.remove("show");
+    m.hidden = true;
+  }
+
+  function onPaddleEvent(data) {
+    try {
+      var name = data && data.name;
+      if (name === "checkout.completed") {
+        hideNotice();
+        var txnId = (data && data.data && data.data.transaction_id) || "";
+        showConfirmation(txnId);
+      } else if (name === "checkout.error") {
+        showNotice(NOTICE);
+      }
+    } catch (e) {
+      showNotice(NOTICE);
+    }
+  }
+
+  function initPaddle() {
+    if (paddleReady) return true;
+    if (typeof window.Paddle === "undefined" || !window.Paddle || typeof window.Paddle.Initialize !== "function") return false;
+    try {
+      window.Paddle.Initialize({
+        token: "live_77b19a8ec89e4626562c18c57ed",
+        eventCallback: onPaddleEvent
+      });
+      paddleReady = true;
+      return true;
+    } catch (e) {
+      paddleLoadFailed = true;
+      return false;
+    }
+  }
+
+  function openCheckout(ev) {
+    if (ev) ev.preventDefault();
+    hideNotice();
+    if (!initPaddle() || paddleLoadFailed) { showNotice(NOTICE); return; }
+    try {
+      window.Paddle.Checkout.open({
+        items: [{ priceId: PRICE_ID, quantity: 1 }],
+        settings: { displayMode: "overlay", theme: "light", locale: "en" }
+      });
+    } catch (e) {
+      showNotice(NOTICE);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var buttons = document.querySelectorAll("[data-paddle-buy]");
+    for (var i = 0; i < buttons.length; i++) buttons[i].addEventListener("click", openCheckout);
+    var close = document.getElementById("purchase-modal-close");
+    if (close) close.addEventListener("click", hideConfirmation);
+    var modal = document.getElementById("purchase-modal");
+    if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) hideConfirmation(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideConfirmation(); });
+    var s = document.querySelector('script[src*="cdn.paddle.com/paddle/v2/paddle.js"]');
+    if (s) s.addEventListener("error", function () { paddleLoadFailed = true; });
+    initPaddle();
+  });
+  window.addEventListener("error", function (e) {
+    if (e && e.target && e.target.tagName === "SCRIPT" && /cdn\.paddle\.com/.test(e.target.src || "")) paddleLoadFailed = true;
+  }, true);
+})();
+</script>
 
 </body>
 </html>
