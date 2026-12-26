@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sandinojardim.github.io/tutordesk-studio/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://sandinojardim.github.io/tutordesk-studio/terms.html</loc>
@@ -15,5 +15,13 @@
   <url>
     <loc>https://sandinojardim.github.io/tutordesk-studio/privacy.html</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://sandinojardim.github.io/tutordesk-studio/rate-calculator.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://sandinojardim.github.io/tutordesk-studio/invoice-generator.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>
